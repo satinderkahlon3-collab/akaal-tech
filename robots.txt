@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://akaal-tech-coral.vercel.app/sitemap.xml
+Sitemap: https://www.akaaltech.sbs/sitemap.xml
