@@ -10,3 +10,5 @@ desktop.ini
 # Local archives / backups
 *.zip
 *.log
+
+.vercel
