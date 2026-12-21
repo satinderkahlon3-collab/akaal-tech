@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO before launch: replace YOUR-DOMAIN with your live domain and uncomment the line below
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://akaal-tech-coral.vercel.app/sitemap.xml
