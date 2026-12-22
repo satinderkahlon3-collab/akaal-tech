@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.akaaltech.sbs/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.akaaltech.sbs/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/website-development/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/website-design-amritsar/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/instagram-ads/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/animated-reels/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/portfolio/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/about/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.akaaltech.sbs/contact/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
