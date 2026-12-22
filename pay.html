@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Pay Akaal Tech | Secure Razorpay Checkout</title>
+<meta name="description" content="Pay for Akaal Tech website, Instagram ads or monthly content packages securely via Razorpay." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#070B14" />
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" /></noscript>
+<link rel="stylesheet" href="/assets/subpages.css" />
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5L6.5 26" stroke="#35D5FF" stroke-width="2.6" stroke-linecap="round"/><path d="M16 5L25.5 26" stroke="#F4F7FB" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 20.5h13" stroke="#315BFF" stroke-width="2.4" stroke-linecap="round"/></svg></span>AKAAL <span>TECH</span></a>
+<nav class="nav" aria-label="Primary">
+<a href="/website-development/">Websites</a>
+<a href="/instagram-ads-management/">Instagram Ads</a>
+<a href="/animated-reels-creation/">Animated Reels</a>
+<a href="/portfolio/">Portfolio</a>
+<a href="/contact/">Contact</a>
+</nav>
+<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM “GROW”</a>
+</div></header>
+
+<main><div class="wrap">
+<div class="crumb"><a href="/">Home</a> / Pay Akaal Tech</div>
+<h1>Pay <span class="accent">Akaal Tech</span></h1>
+<p class="lead">Choose your package. Payment is processed securely by Razorpay.</p>
+
+<section class="sec" aria-labelledby="pay-h"><h2 id="pay-h">Select Package</h2>
+<div class="grid grid-3">
+<article class="card"><h3>Starter</h3><p>One-time landing page package — ₹9,999.</p><button class="btn btn-cyan" type="button" data-pkg="starter">Pay ₹9,999</button></article>
+<article class="card"><h3>Growth</h3><p>Website + Instagram/Meta &amp; Google Ads setup — ₹24,999.</p><button class="btn btn-cyan" type="button" data-pkg="growth">Pay ₹24,999</button></article>
+<article class="card"><h3>Monthly</h3><p>8 animated reels/month, 4 offer posts, ads management — ₹14,999/month.</p><button class="btn btn-cyan" type="button" data-pkg="monthly">Pay ₹14,999</button></article>
+</div>
+<p id="msg" role="status" style="margin-top:18px;font-weight:600;color:#35D5FF"></p>
+<p style="margin-top:12px">Questions before paying? DM <a href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">@akaaltech7</a> on Instagram or email <a href="mailto:akaaltech7@gmail.com">akaaltech7@gmail.com</a>. By paying, you agree to our <a href="/terms/">Terms</a>, <a href="/privacy/">Privacy Policy</a>, and <a href="/refund/">Refund Policy</a>.</p>
+</section>
+</div></main>
+
+<footer><div class="wrap foot">
+<span><strong>Akaal Tech</strong> — Turning Ideas Into Digital Impact. • Punjabi, Hindi &amp; English</span>
+<div>
+<a href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer me">Instagram @akaaltech7</a>
+<a href="mailto:akaaltech7@gmail.com?subject=GROW%20%E2%80%94%20Business%20Marketing%20Enquiry">akaaltech7@gmail.com</a>
+<a href="/terms/">Terms</a>
+<a href="/privacy/">Privacy</a>
+<a href="/refund/">Refund Policy</a>
+</div>
+</div></footer>
+
+<script>
+const msg = document.getElementById('msg');
+document.querySelectorAll('button[data-pkg]').forEach((btn) => {
+  btn.onclick = async () => {
+    msg.textContent = 'Creating secure order…';
+    try {
+      const r = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ package: btn.dataset.pkg })
+      });
+      const o = await r.json();
+      if (!r.ok) throw new Error(o.error || 'Order failed');
+      const rzp = new Razorpay({
+        key: o.key_id,
+        amount: o.amount,
+        currency: o.currency,
+        name: 'Akaal Tech',
+        description: o.name,
+        order_id: o.order_id,
+        handler: async (resp) => {
+          const v = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(resp)
+          });
+          const d = await v.json();
+          msg.textContent = d.success
+            ? 'Payment successful. Thank you! Payment ID: ' + d.payment_id
+            : 'Payment verification failed. Contact Akaal Tech.';
+        },
+        modal: { ondismiss: () => { msg.textContent = 'Payment cancelled.'; } }
+      });
+      rzp.on('payment.failed', (e) => {
+        msg.textContent = 'Payment failed: ' + (e.error.description || 'Please try again.');
+      });
+      rzp.open();
+    } catch (e) {
+      msg.textContent = e.message;
+    }
+  };
+});
+</script>
+</body>
+</html>

@@ -69,6 +69,27 @@
 <article class="card"><h3>Email Enquiry</h3><p>Send your requirements directly to akaaltech7@gmail.com and we follow up with next steps.</p><a class="more" href="mailto:akaaltech7@gmail.com?subject=GROW%20%E2%80%94%20Business%20Marketing%20Enquiry">Email akaaltech7@gmail.com ↗</a></article>
 </div></section>
 
+<section class="sec" aria-labelledby="form-h"><h2 id="form-h">Enquiry Form — No Instagram Needed</h2>
+<div class="card">
+<p>Fill this out and it reaches our team directly. We reply with a free demo plan and clear package pricing.</p>
+<div id="form-status" role="status" style="display:none;margin:12px 0;padding:12px 16px;border-radius:12px;font-weight:600"></div>
+<form method="post" action="/api/contact" style="display:grid;gap:12px;margin-top:14px">
+<input name="name" required placeholder="Your name" aria-label="Your name" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit" />
+<input name="business" required placeholder="Business name + city" aria-label="Business name and city" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit" />
+<input name="phone" required placeholder="Your WhatsApp / phone number" aria-label="WhatsApp or phone number" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit" />
+<select name="service" aria-label="Service needed" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit">
+<option>Website</option>
+<option>Instagram Ads</option>
+<option>Animated Reels</option>
+<option>Monthly Content + Ads</option>
+<option>Not sure — guide me</option>
+</select>
+<textarea name="message" rows="4" placeholder="What do you want to sell / grow?" aria-label="Project details" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit"></textarea>
+<input name="website_url" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+<div><button class="btn btn-cyan" type="submit">Send Enquiry</button></div>
+</form>
+</div></section>
+
 
 
 <section class="sec" aria-labelledby="explore-h">
@@ -93,7 +114,36 @@
 <a href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer me">Instagram @akaaltech7</a>
 <a href="mailto:akaaltech7@gmail.com?subject=GROW%20%E2%80%94%20Business%20Marketing%20Enquiry">akaaltech7@gmail.com</a>
 <a href="/">Home</a>
+<a href="/terms/">Terms</a>
+<a href="/privacy/">Privacy</a>
+<a href="/refund/">Refund Policy</a>
 </div>
 </div></footer>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var el = document.getElementById('form-status');
+  if (!el) return;
+  if (q.get('sent') === '1') {
+    el.style.display = 'block';
+    el.style.background = 'rgba(22,163,74,.18)';
+    el.style.border = '1px solid rgba(34,197,94,.45)';
+    el.style.color = '#bbf7d0';
+    el.textContent = 'Enquiry sent! We will reply soon.';
+  } else if (q.get('error') === 'config') {
+    el.style.display = 'block';
+    el.style.background = 'rgba(234,179,8,.15)';
+    el.style.border = '1px solid rgba(250,204,21,.4)';
+    el.style.color = '#fef08a';
+    el.textContent = 'Email delivery is not configured yet. Please DM GROW to @akaaltech7 on Instagram or email akaaltech7@gmail.com.';
+  } else if (q.get('error')) {
+    el.style.display = 'block';
+    el.style.background = 'rgba(239,68,68,.15)';
+    el.style.border = '1px solid rgba(248,113,113,.4)';
+    el.style.color = '#fecaca';
+    el.textContent = 'Please fill in your name, business name, and WhatsApp/phone number.';
+  }
+})();
+</script>
 </body>
 </html>
