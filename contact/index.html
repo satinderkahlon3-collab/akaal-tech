@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -41,6 +41,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5L6.5 26" stroke="#35D5FF" stroke-width="2.6" stroke-linecap="round"/><path d="M16 5L25.5 26" stroke="#F4F7FB" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 20.5h13" stroke="#315BFF" stroke-width="2.4" stroke-linecap="round"/></svg></span>AKAAL <span>TECH</span></a>
 <nav class="nav" aria-label="Primary">
@@ -48,12 +49,12 @@
 <a href="/instagram-ads-management/">Instagram Ads</a>
 <a href="/animated-reels-creation/">Animated Reels</a>
 <a href="/portfolio/">Portfolio</a>
-<a href="/contact/">Contact</a>
+<a href="/contact/" aria-current="page">Contact</a>
 </nav>
-<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM GROW</a>
+<div class="nav-actions"><a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM GROW</a><button class="menu-btn" type="button" id="mobOpen" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact</span></nav>
 <p class="eyebrow">Get In Touch</p>
 <h1>Start With a Simple Message</h1>
@@ -73,18 +74,20 @@
 <div class="card">
 <p>Fill this out and it reaches our team directly. We reply with a free demo plan and clear package pricing.</p>
 <div id="form-status" role="status" style="display:none;margin:12px 0;padding:12px 16px;border-radius:12px;font-weight:600"></div>
-<form method="post" action="/api/contact" style="display:grid;gap:12px;margin-top:14px">
-<input name="name" required placeholder="Your name" aria-label="Your name" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit" />
-<input name="business" required placeholder="Business name + city" aria-label="Business name and city" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit" />
-<input name="phone" required placeholder="Your WhatsApp / phone number" aria-label="WhatsApp or phone number" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit" />
-<select name="service" aria-label="Service needed" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit">
-<option>Website</option>
-<option>Instagram Ads</option>
-<option>Animated Reels</option>
-<option>Monthly Content + Ads</option>
+<form method="post" action="/api/contact" style="display:grid;gap:14px;margin-top:14px">
+<div class="field"><label for="c-name">Your Name *</label><input id="c-name" name="name" required placeholder="e.g. Gurpreet Singh" autocomplete="name" /></div>
+<div class="field"><label for="c-biz">Business Name + City *</label><input id="c-biz" name="business" required placeholder="e.g. Studio Glow Salon, Amritsar" /></div>
+<div class="field"><label for="c-phone">WhatsApp / Phone Number *</label><input id="c-phone" name="phone" required placeholder="e.g. +91 98XXXXXXXX" autocomplete="tel" /></div>
+<div class="field"><label for="c-svc">Service Needed</label><select id="c-svc" name="service">
+<option>Website Design &amp; Development</option>
+<option>AI Video Advertising &amp; Reels</option>
+<option>Instagram / Meta / Google Ads</option>
+<option>AI Automation &amp; AI Agents</option>
+<option>Custom Digital Solutions</option>
+<option>Monthly Content + Ads (₹14,999/mo)</option>
 <option>Not sure — guide me</option>
-</select>
-<textarea name="message" rows="4" placeholder="What do you want to sell / grow?" aria-label="Project details" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(53,213,255,.25);background:#070B14;color:#F4F7FB;font:inherit"></textarea>
+</select></div>
+<div class="field"><label for="c-msg">Project Details</label><textarea id="c-msg" name="message" rows="4" placeholder="What do you want to sell or grow?"></textarea></div>
 <input name="website_url" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
 <div><button class="btn btn-cyan" type="submit">Send Enquiry</button></div>
 </form>
@@ -143,6 +146,28 @@
     el.style.color = '#fecaca';
     el.textContent = 'Please fill in your name, business name, and WhatsApp/phone number.';
   }
+})();
+</script>
+<div class="mob-nav" id="mobNav" aria-label="Mobile navigation" aria-hidden="true">
+<button class="mob-close" type="button" id="mobClose" aria-label="Close navigation menu">&times;</button>
+<a href="/">Home</a>
+<a href="/website-development/">Website Development</a>
+<a href="/instagram-ads-management/">Instagram Ads</a>
+<a href="/animated-reels-creation/">Animated Reels</a>
+<a href="/portfolio/">Portfolio</a>
+<a href="/about/">About</a>
+<a href="/contact/" aria-current="page">Contact</a>
+<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM &ldquo;GROW&rdquo; on Instagram</a>
+</div>
+<script>
+(function(){
+  var o=document.getElementById('mobOpen'),c=document.getElementById('mobClose'),n=document.getElementById('mobNav');
+  if(!o||!c||!n)return;
+  function tog(show){n.classList.toggle('open',show);n.setAttribute('aria-hidden',String(!show));o.setAttribute('aria-expanded',String(show));(show?c:o).focus();}
+  o.addEventListener('click',function(){tog(true);});
+  c.addEventListener('click',function(){tog(false);});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open'))tog(false);});
 })();
 </script>
 </body>

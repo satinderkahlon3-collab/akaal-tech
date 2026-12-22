@@ -1,24 +1,24 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>Refund &amp; Cancellation Policy | Akaal Tech</title>
-<meta name="description" content="Akaal Tech refund policy: full refund before work starts; 50% advance non-refundable once work starts." />
+<title>Refund & Cancellation Policy | Akaal Tech Studio</title>
+<meta name="description" content="Akaal Tech refund and cancellation policy: full refund before work begins, 50% advance non-refundable once work starts, and monthly plan terms." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="theme-color" content="#070B14" />
 <link rel="canonical" href="https://www.akaaltech.sbs/refund/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Akaal Tech" />
 <meta property="og:url" content="https://www.akaaltech.sbs/refund/" />
-<meta property="og:title" content="Refund &amp; Cancellation Policy | Akaal Tech" />
-<meta property="og:description" content="Akaal Tech refund policy: full refund before work starts; 50% advance non-refundable once work starts." />
+<meta property="og:title" content="Refund & Cancellation Policy | Akaal Tech Studio" />
+<meta property="og:description" content="Akaal Tech refund and cancellation policy: full refund before work begins, 50% advance non-refundable once work starts, and monthly plan terms." />
 <meta property="og:image" content="https://www.akaaltech.sbs/assets/og-image.jpg" />
 <meta property="og:locale" content="en_IN" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Refund &amp; Cancellation Policy | Akaal Tech" />
-<meta name="twitter:description" content="Akaal Tech refund policy: full refund before work starts; 50% advance non-refundable once work starts." />
+<meta name="twitter:title" content="Refund & Cancellation Policy | Akaal Tech Studio" />
+<meta name="twitter:description" content="Akaal Tech refund and cancellation policy: full refund before work begins, 50% advance non-refundable once work starts, and monthly plan terms." />
 <meta name="twitter:image" content="https://www.akaaltech.sbs/assets/og-image.jpg" />
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
@@ -38,6 +38,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5L6.5 26" stroke="#35D5FF" stroke-width="2.6" stroke-linecap="round"/><path d="M16 5L25.5 26" stroke="#F4F7FB" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 20.5h13" stroke="#315BFF" stroke-width="2.4" stroke-linecap="round"/></svg></span>AKAAL <span>TECH</span></a>
 <nav class="nav" aria-label="Primary">
@@ -47,10 +48,10 @@
 <a href="/portfolio/">Portfolio</a>
 <a href="/contact/">Contact</a>
 </nav>
-<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM “GROW”</a>
+<div class="nav-actions"><a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM “GROW”</a><button class="menu-btn" type="button" id="mobOpen" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
 <div class="crumb"><a href="/">Home</a> / Refund &amp; Cancellation Policy</div>
 <h1>Refund &amp; <span class="accent">Cancellation Policy</span></h1>
 <p class="lead">Last updated: 22 December 2026.</p>
@@ -89,10 +90,33 @@
 <div>
 <a href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer me">Instagram @akaaltech7</a>
 <a href="mailto:akaaltech7@gmail.com?subject=GROW%20%E2%80%94%20Business%20Marketing%20Enquiry">akaaltech7@gmail.com</a>
+<a href="/">Home</a>
 <a href="/terms/">Terms</a>
 <a href="/privacy/">Privacy</a>
-<a href="/refund/">Refund Policy</a>
+<a href="/refund/" aria-current="page">Refund Policy</a>
 </div>
 </div></footer>
+<div class="mob-nav" id="mobNav" aria-label="Mobile navigation" aria-hidden="true">
+<button class="mob-close" type="button" id="mobClose" aria-label="Close navigation menu">&times;</button>
+<a href="/">Home</a>
+<a href="/website-development/">Website Development</a>
+<a href="/instagram-ads-management/">Instagram Ads</a>
+<a href="/animated-reels-creation/">Animated Reels</a>
+<a href="/portfolio/">Portfolio</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a>
+<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM &ldquo;GROW&rdquo; on Instagram</a>
+</div>
+<script>
+(function(){
+  var o=document.getElementById('mobOpen'),c=document.getElementById('mobClose'),n=document.getElementById('mobNav');
+  if(!o||!c||!n)return;
+  function tog(show){n.classList.toggle('open',show);n.setAttribute('aria-hidden',String(!show));o.setAttribute('aria-expanded',String(show));(show?c:o).focus();}
+  o.addEventListener('click',function(){tog(true);});
+  c.addEventListener('click',function(){tog(false);});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open'))tog(false);});
+})();
+</script>
 </body>
 </html>

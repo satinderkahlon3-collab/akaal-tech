@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -41,19 +41,20 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5L6.5 26" stroke="#35D5FF" stroke-width="2.6" stroke-linecap="round"/><path d="M16 5L25.5 26" stroke="#F4F7FB" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 20.5h13" stroke="#315BFF" stroke-width="2.4" stroke-linecap="round"/></svg></span>AKAAL <span>TECH</span></a>
 <nav class="nav" aria-label="Primary">
 <a href="/website-development/">Websites</a>
 <a href="/instagram-ads-management/">Instagram Ads</a>
 <a href="/animated-reels-creation/">Animated Reels</a>
-<a href="/portfolio/">Portfolio</a>
+<a href="/portfolio/" aria-current="page">Portfolio</a>
 <a href="/contact/">Contact</a>
 </nav>
-<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM GROW</a>
+<div class="nav-actions"><a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM GROW</a><button class="menu-btn" type="button" id="mobOpen" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Portfolio</span></nav>
 <p class="eyebrow">Selected Work</p>
 <h1>Live Websites &amp; Animated Reel Portfolio</h1>
@@ -65,10 +66,10 @@
 
 <section class="sec" aria-labelledby="work-h"><h2 id="work-h">Live Portfolio Examples</h2>
 <div class="grid grid-2">
-<article class="card"><h3>Gurlal Sohal — Athlete Portfolio</h3><p>Official portfolio for international kabaddi raider Gurlal Singh with career story, achievements and booking enquiries.</p><a class="more" href="https://www.gurlalsohal.sbs/" target="_blank" rel="noopener noreferrer">Visit gurlalsohal.sbs ↗</a></article>
-<article class="card"><h3>Hungries Pearl — Restaurant</h3><p>Fast-food and Chinese restaurant website presenting menu, offers and direct ordering flow cleanly on mobile.</p><a class="more" href="https://hungries-pearl.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Hungries Pearl ↗</a></article>
-<article class="card"><h3>Aurelia House — Luxury Hotel</h3><p>Refined Mediterranean boutique hotel website showcasing suites, fine gastronomy and booking enquiries.</p><a class="more" href="https://aurelia-house-lemon.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Aurelia House ↗</a></article>
-<article class="card"><h3>Forma Atelier — Furniture &amp; 3D</h3><p>Architectural furniture and interior atelier featuring interactive 3D customization and AR showcase.</p><a class="more" href="https://forma-omega-bay.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Forma Atelier ↗</a></article>
+<article class="card"><div class="work-shot"><img src="/assets/work-gurlal.jpg" width="460" height="822" alt="Gurlal Sohal international kabaddi raider official portfolio website on mobile" loading="lazy" decoding="async" /></div><h3>Gurlal Sohal — Athlete Portfolio</h3><p>Official portfolio for international kabaddi raider Gurlal Singh with career story, achievements and booking enquiries.</p><a class="more" href="https://www.gurlalsohal.sbs/" target="_blank" rel="noopener noreferrer">Visit gurlalsohal.sbs ↗</a></article>
+<article class="card"><div class="work-shot"><img src="/assets/work-hangries.jpg" width="460" height="847" alt="Hungries Pearl fast food ordering website on mobile" loading="lazy" decoding="async" /></div><h3>Hungries Pearl — Restaurant</h3><p>Fast-food and Chinese restaurant website presenting menu, offers and direct ordering flow cleanly on mobile.</p><a class="more" href="https://hungries-pearl.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Hungries Pearl ↗</a></article>
+<article class="card"><div class="work-shot"><img src="/assets/work-aurelia.jpg" width="460" height="837" alt="Aurelia House luxury boutique hotel website showing Centenary Olive Terraces on mobile" loading="lazy" decoding="async" /></div><h3>Aurelia House — Luxury Hotel</h3><p>Refined Mediterranean boutique hotel website showcasing suites, fine gastronomy and booking enquiries.</p><a class="more" href="https://aurelia-house-lemon.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Aurelia House ↗</a></article>
+<article class="card"><div class="work-shot"><img src="/assets/work-forma.jpg" width="460" height="837" alt="Forma Atelier architectural furniture website with 3D visualizer studio on mobile" loading="lazy" decoding="async" /></div><h3>Forma Atelier — Furniture &amp; 3D</h3><p>Architectural furniture and interior atelier featuring interactive 3D customization and AR showcase.</p><a class="more" href="https://forma-omega-bay.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Forma Atelier ↗</a></article>
 </div></section>
 <section class="sec" aria-labelledby="r-h"><h2 id="r-h">Animated Reel Demos</h2>
 <div class="grid grid-3">
@@ -101,7 +102,32 @@
 <a href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer me">Instagram @akaaltech7</a>
 <a href="mailto:akaaltech7@gmail.com?subject=GROW%20%E2%80%94%20Business%20Marketing%20Enquiry">akaaltech7@gmail.com</a>
 <a href="/">Home</a>
+<a href="/terms/">Terms</a>
+<a href="/privacy/">Privacy</a>
+<a href="/refund/">Refund Policy</a>
 </div>
 </div></footer>
+<div class="mob-nav" id="mobNav" aria-label="Mobile navigation" aria-hidden="true">
+<button class="mob-close" type="button" id="mobClose" aria-label="Close navigation menu">&times;</button>
+<a href="/">Home</a>
+<a href="/website-development/">Website Development</a>
+<a href="/instagram-ads-management/">Instagram Ads</a>
+<a href="/animated-reels-creation/">Animated Reels</a>
+<a href="/portfolio/" aria-current="page">Portfolio</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a>
+<a class="btn btn-cyan" href="https://www.instagram.com/akaaltech7/" target="_blank" rel="noopener noreferrer">DM &ldquo;GROW&rdquo; on Instagram</a>
+</div>
+<script>
+(function(){
+  var o=document.getElementById('mobOpen'),c=document.getElementById('mobClose'),n=document.getElementById('mobNav');
+  if(!o||!c||!n)return;
+  function tog(show){n.classList.toggle('open',show);n.setAttribute('aria-hidden',String(!show));o.setAttribute('aria-expanded',String(show));(show?c:o).focus();}
+  o.addEventListener('click',function(){tog(true);});
+  c.addEventListener('click',function(){tog(false);});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open'))tog(false);});
+})();
+</script>
 </body>
 </html>
