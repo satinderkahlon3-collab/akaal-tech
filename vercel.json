@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/instagram-ads", "destination": "/instagram-ads-management/", "permanent": true },
+    { "source": "/instagram-ads/", "destination": "/instagram-ads-management/", "permanent": true },
+    { "source": "/animated-reels", "destination": "/animated-reels-creation/", "permanent": true },
+    { "source": "/animated-reels/", "destination": "/animated-reels-creation/", "permanent": true }
+  ]
+}
